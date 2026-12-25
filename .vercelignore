@@ -1,0 +1,7 @@
+.env*
+.local
+.neon
+test
+scripts
+README.md
+*.log

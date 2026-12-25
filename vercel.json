@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "regions": ["sin1"],
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.js": { "maxDuration": 300 },
+    "api/dispatch.js": {
+      "maxDuration": 60,
+      "experimentalTriggers": [
+        {
+          "type": "queue/v2beta",
+          "topic": "tomato-dispatch",
+          "retryAfterSeconds": 3,
+          "maxConcurrency": 24
+        }
+      ]
+    }
+  },
+  "rewrites": [
+    { "source": "/docs", "destination": "/api/index" },
+    { "source": "/openapi.json", "destination": "/api/index" },
+    { "source": "/health", "destination": "/api/index" },
+    { "source": "/api/(.*)", "destination": "/api/index" }
+  ]
+}

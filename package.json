@@ -1,0 +1,36 @@
+{
+  "name": "tomato-live",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env scripts/server.js",
+    "worker": "node --env-file-if-exists=.env scripts/worker.js",
+    "migrate": "node --env-file-if-exists=.env scripts/migrate.js",
+    "test": "node --env-file-if-exists=.env --test",
+    "smoke": "node --env-file-if-exists=.env scripts/smoke.js",
+    "simulate": "node --env-file-if-exists=.env scripts/simulate.js",
+    "admin": "node --env-file-if-exists=.env scripts/admin.js"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.2.0",
+    "@hono/swagger-ui": "^0.6.5",
+    "@vercel/functions": "^4.0.8",
+    "@vercel/queue": "^0.12.1",
+    "hono": "^5.0.5",
+    "jose": "^6.3.1",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "@vercel/queue": {
+      "minimatch": "11.0.23"
+    }
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}
